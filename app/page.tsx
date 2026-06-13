@@ -1,65 +1,89 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+
+export const metadata = {
+  title: '고기집 | 최고의 고기 요리',
+  description: '프리미엄 한우와 신선한 재료로 만드는 최고의 고기 요리',
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      {/* 네비게이션 */}
+      <nav className="bg-white shadow-sm sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+          <h1 className="text-2xl font-bold">🍖 고기집</h1>
+          <div className="space-x-4">
+            <Link href="/menu" className="hover:text-red-600">메뉴</Link>
+            <Link href="/gallery" className="hover:text-red-600">갤러리</Link>
+            <Link href="/reservation" className="hover:text-red-600">예약</Link>
+            <Link href="/location" className="hover:text-red-600">위치</Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </nav>
+
+      {/* 히어로 섹션 */}
+      <section className="bg-gradient-to-b from-red-600 to-red-700 text-white py-20 text-center">
+        <h2 className="text-5xl font-bold mb-4">프리미엄 한우 전문점</h2>
+        <p className="text-xl mb-8">신선한 재료와 정성스러운 맛으로 최고의 경험을 드립니다</p>
+        <Link href="/reservation">
+          <Button size="lg" className="bg-white text-red-600 hover:bg-gray-100">
+            지금 예약하기
+          </Button>
+        </Link>
+      </section>
+
+      {/* 소개 섹션 */}
+      <section className="max-w-6xl mx-auto px-4 py-16">
+        <h3 className="text-3xl font-bold mb-8 text-center">왜 고기집을 선택해야 할까요?</h3>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="text-center">
+            <div className="text-4xl mb-4">🥩</div>
+            <h4 className="text-xl font-semibold mb-2">최고급 한우</h4>
+            <p className="text-gray-600">
+              엄선된 최고급 한우만을 사용하여 최상의 맛을 보장합니다.
+            </p>
+          </div>
+
+          <div className="text-center">
+            <div className="text-4xl mb-4">👨‍🍳</div>
+            <h4 className="text-xl font-semibold mb-2">숙련된 셰프</h4>
+            <p className="text-gray-600">
+              30년 경력의 셰프가 직접 준비하는 프리미엄 요리
+            </p>
+          </div>
+
+          <div className="text-center">
+            <div className="text-4xl mb-4">✨</div>
+            <h4 className="text-xl font-semibold mb-2">프리미엄 분위기</h4>
+            <p className="text-gray-600">
+              특별한 순간을 위한 세련되고 편안한 공간
+            </p>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* CTA 섹션 */}
+      <section className="bg-gray-100 py-16 text-center">
+        <h3 className="text-3xl font-bold mb-4">당신의 특별한 순간을 함께하세요</h3>
+        <p className="text-gray-600 mb-8">
+          생일, 기념일, 비즈니스 미팅 등 모든 순간에 최고의 경험을 제공합니다.
+        </p>
+        <Link href="/reservation">
+          <Button size="lg" className="bg-red-600 hover:bg-red-700">
+            지금 예약하기
+          </Button>
+        </Link>
+      </section>
+
+      {/* 푸터 */}
+      <footer className="bg-gray-900 text-white py-8">
+        <div className="max-w-6xl mx-auto px-4 text-center">
+          <p>&copy; 2024 고기집. All rights reserved.</p>
+          <p className="text-gray-400 mt-2">📞 02-1234-5678 | 📧 contact@gogi.kr</p>
+        </div>
+      </footer>
+    </main>
   );
 }
